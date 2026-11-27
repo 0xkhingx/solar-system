@@ -20,15 +20,16 @@
 <meta name="theme-color" content="#05070c">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='11.2 7.8 87.7 87.7'%3E%3Crect x='0' y='0' width='110' height='110' fill='%2305070c'/%3E%3Cpath fill='%23fff' d='M65.91 13.3A40 40 0 0 1 34.09 86.7Z'/%3E%3Cg fill='%23e8283c'%3E%3Ccircle cx='41.93' cy='33.42' r='5.5'/%3E%3Ccircle cx='25.59' cy='45.96' r='5.5'/%3E%3Ccircle cx='31.03' cy='63.58' r='5.5'/%3E%3C/g%3E%3C/svg%3E">
-<script type="importmap">{ "imports": { "three": "./vendor/three/three.module.js" } }</script>
+<script type="importmap">{ "imports": { "three": "./vendor/three/three.module.min.js" } }</script>
 <link rel="stylesheet" href="vendor/webawesome.css">
 <script type="module" src="vendor/webawesome.js"></script>
 <style>
 .ic{width:1.25em;height:1.25em;vertical-align:-.28em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-@font-face{font-family:Montserrat;src:url(fonts/montserrat.woff2) format('woff2');font-weight:300 900;font-display:swap}
+@font-face{font-family:Nunito;src:url(fonts/nunito.woff2) format('woff2');font-weight:200 1000;font-display:swap}
 :root{--accent:#e8283c;--deep:#2a0d04}
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{height:100%;overflow:hidden;background:#05070c;color:#fff;font-family:Montserrat,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overscroll-behavior:none;touch-action:none;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+:root{--wa-font-family-body:Nunito,system-ui,sans-serif}
+html,body{height:100%;overflow:hidden;background:#05070c;color:#fff;font-family:Nunito,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overscroll-behavior:none;touch-action:none;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
 a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;touch-action:manipulation}
 :not(:defined){visibility:hidden}
 .lab:focus-visible,.mlab:focus-visible,#sites li:focus-visible,#utrack:focus-visible{outline:2px solid #fff;outline-offset:4px}
@@ -125,7 +126,7 @@ body.ex .hb,body.ex .uv{display:none!important}
 #geo{left:0;top:0;z-index:7;padding:6px 10px;border-radius:2px;background:rgba(5,7,12,.55);font-weight:600;font-size:11px;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;pointer-events:none;opacity:0}
 #qinfo{left:0;top:0;z-index:7;max-width:min(320px,80vw);padding:7px 11px;border-radius:2px;background:rgba(5,7,12,.72);font-weight:500;font-size:11.5px;line-height:1.35;pointer-events:none;opacity:0}
 #qinfo b{font-weight:700;color:#ff8a3d;margin-right:6px}#qinfo span{display:block;margin-top:2px;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.6)}
-#place{left:0;top:0;z-index:8;width:272px;padding:14px 16px 12px;border-radius:3px;background:rgba(5,7,12,.86);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);box-shadow:0 18px 40px rgba(0,0,0,.45);opacity:0;pointer-events:none;user-select:text;-webkit-user-select:text}
+#place{left:0;top:0;z-index:8;width:272px;padding:14px 16px 12px;border-radius:3px;background:rgba(5,7,12,.93);box-shadow:0 18px 40px rgba(0,0,0,.45);opacity:0;pointer-events:none;user-select:text;-webkit-user-select:text}
 #place .ph{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
 #place h3{font-weight:800;font-size:17px;letter-spacing:-.01em;line-height:1.15}
 #place .ph span{display:block;margin-top:4px;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.6)}
@@ -302,7 +303,7 @@ header a b{font-weight:800;margin-left:6px}
   <h3>Built with</h3>
   <dl>
     <dt>Code</dt><dd>three.js (MIT), Web Awesome (MIT), Lucide icons (ISC)</dd>
-    <dt>Type</dt><dd>Montserrat and Inter · SIL Open Font License</dd>
+    <dt>Type</dt><dd>Nunito · SIL Open Font License</dd>
   </dl>
 </dialog>
 
@@ -343,9 +344,10 @@ const HINT = hint.textContent;
    Scene: one renderer, one orthographic camera in CSS pixels, nine worlds
    ====================================================================== */
 let renderer;
-try { renderer = new THREE.WebGLRenderer({canvas: glCanvas, alpha: true, antialias: true}); }
+// dense screens hide jagged edges on their own, and MSAA there costs the full-screen shaders the most
+try { renderer = new THREE.WebGLRenderer({canvas: glCanvas, alpha: true, antialias: devicePixelRatio < 1.5}); }
 catch (e) { $('app').innerHTML = '<p style="inset:0;display:grid;place-items:center;padding:40px;text-align:center">This page needs WebGL, which is switched off or unsupported in this browser.</p>'; throw e; }
-renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
 const scene = new THREE.Scene();
 const cam = new THREE.OrthographicCamera(-W / 2, W / 2, H / 2, -H / 2, -2e5, 2e5);
 scene.add(cam);
@@ -457,15 +459,17 @@ for (const w of PLANETS) {
   w.loadedAt = performance.now();
 }
 const stdNote = () => placeholders ? `${placeholders} of 8 maps are stand-ins` : 'Planet maps: James Hastings-Trew';
-Promise.all(PLANETS.flatMap(w => {
+// the base maps lift the loading note; clouds, night lights, relief and rings keep arriving behind it
+const baseMaps = PLANETS.map(w => loadMap(w.body, renderer, 1024).then(m => {
+  w.uni.map.value = m.texture; w.uni.texel.value.set(1 / m.w, 1 / m.h);
+  w.mapUrl = m.url; w.placeholder = m.placeholder;
+  if (m.placeholder) placeholders++;
+  if (cur === w) { mapNote = noteFor(w); pick(sel); }
+}));
+Promise.all(baseMaps).then(() => { $('loading').style.opacity = 0; });
+Promise.all(baseMaps.concat(PLANETS.flatMap(w => {
   const b = w.body;
   return [
-    loadMap(b, renderer, 1024).then(m => {
-      w.uni.map.value = m.texture; w.uni.texel.value.set(1 / m.w, 1 / m.h);
-      w.mapUrl = m.url; w.placeholder = m.placeholder;
-      if (m.placeholder) placeholders++;
-      if (cur === w) { mapNote = noteFor(w); pick(sel); }
-    }),
     b.clouds && loadOptional(b.clouds, renderer).then(ct => { if (ct) w.cloudSpin.add(cloudLayer(ct, w.uni.ready, w.uni.sun)); }),
     ...['night', 'spec', 'bump'].map(k => b[k] && loadOptional(b[k], renderer).then(tx => { if (tx) { w.uni[k].value = tx; w.uni['has' + k[0].toUpperCase() + k.slice(1)].value = 1; } })),
     b.rings && loadRing(b, renderer).then(rt => {
@@ -473,8 +477,7 @@ Promise.all(PLANETS.flatMap(w => {
       w.uni.ringMap.value = rt; w.uni.ringR.value.set(b.rings.inner, b.rings.outer);
     })
   ].filter(Boolean);
-})).then(() => {
-  $('loading').style.opacity = 0;
+}))).then(() => {
   if (mode === 'hub') note.textContent = stdNote();
 });
 
@@ -490,8 +493,8 @@ const setAct = c => { document.body.className = c; };
 const UST = USTAGES.slice(0, 9), ULK = ULOOK.slice(0, 9), ULAST = UST.length - 1, UPER = 4, UN = ULAST * UPER + 1;
 let ux = 0, ustage = 0, uomega = 6, uevo = 0, uhover = -1, lastUInput = -1e9, unextAuto = 0, todayAt = 0, uLine = null, ucapStage = -1, armed = true;
 const ucur = JSON.parse(JSON.stringify(ULK[0]));
-const uticks = [], utickH = [];
-for (let j = 0; j < UN; j++) { const i = document.createElement('i'); uticksEl.appendChild(i); uticks.push(i); utickH.push(.2); }
+const uticks = [], utickH = [], utickL = [];
+for (let j = 0; j < UN; j++) { const i = document.createElement('i'); uticksEl.appendChild(i); uticks.push(i); utickH.push(.2); utickL.push([-1, -1]); }
 function umoveTo(nx, now) {
   nx = clamp(nx, 0, 1);
   uomega += (nx - ux) * 150;
@@ -595,7 +598,7 @@ function drawOrbits(hotW) {
   const gr = Math.max(sunW.hubR * 4.4, 40);
   const g = octx.createRadialGradient(sunW.x, sunW.y, 0, sunW.x, sunW.y, gr);
   g.addColorStop(0, 'rgba(255,170,60,.22)'); g.addColorStop(.35, 'rgba(255,140,40,.06)'); g.addColorStop(1, 'rgba(255,120,30,0)');
-  octx.fillStyle = g; octx.fillRect(0, 0, W, H);
+  octx.fillStyle = g; octx.fillRect(sunW.x - gr, sunW.y - gr, gr * 2, gr * 2);   // only the glow's own square, not the whole screen
   for (const w of PLANETS) {
     if (!(w.orbR > 1)) continue;
     octx.beginPath(); octx.arc(sunX, sunY, w.orbR, 0, 6.2832);
@@ -684,7 +687,7 @@ function applySkin(body) {
 }
 function fitWord() {
   if (!cur) return;
-  const len = cur.body.word.length, wide = W > 760 && !(H > W * 1.05), cap = wide ? 27 * .68 : 29;   // room for the about panel on wide screens
+  const len = cur.body.word.length, wide = W > 760 && !(H > W * 1.05), cap = wide ? 27 * .68 : H > W * 1.05 ? 37 : 29;   // room for the about panel on wide screens; on phones the word sits behind the globe, so it runs edge to edge to show past it
   word0.style.fontSize = `min(${Math.min(cap, cap * 4.1 / len)}vw, ${wide ? 36 : 50}vh)`;
 }
 function pick(i) {
@@ -1038,16 +1041,24 @@ function resize() {
   if (cur && sites.children[sel]) pick(sel);
 }
 addEventListener('resize', resize); resize();
+// sizes the render loop needs, kept fresh by the browser so reading them never forces a layout mid-frame
+const SZ = new Map();
+const ro = new ResizeObserver(es => { for (const e of es) { const b = e.borderBoxSize[0]; SZ.set(e.target, [b.inlineSize, b.blockSize]); } });
+for (const el of [word0, word1, pin, placeEl]) ro.observe(el);
+const sz = el => SZ.get(el) || [el.offsetWidth, el.offsetHeight];
 
 /* ======================================================================
    Render
    ====================================================================== */
 const T0 = performance.now();
-let lastNow = T0;
+let lastNow = T0, lastInputAt = T0;
+for (const ev of ['pointermove', 'pointerdown', 'wheel', 'keydown']) addEventListener(ev, () => { lastInputAt = performance.now(); }, {capture: true, passive: true});
 unextAuto = T0 + 5000;
 setUCaption(0);
 function render(now) {
   requestAnimationFrame(render);
+  // left alone for 30 s in a resting view, draw at about 30 fps so the device doesn't heat up and throttle
+  if (!tour && now - lastInputAt > 30000 && now - lastNow < 30 && (mode === 'hub' || mode === 'ex' || mode === 'universe')) return;
   const dt = clamp((now - lastNow) / 1000, 0, .05); lastNow = now;
   const f = r => 1 - Math.exp(-dt * r);
   const t = now / 1000;
@@ -1105,8 +1116,11 @@ function render(now) {
       const q = j - bellAt, bell = Math.exp(-q * q / 5.5), on = Math.exp(-(j - active) * (j - active) / .22);
       const goal = Math.max((j % UPER ? .17 : .28) + bell * .55, on);
       utickH[j] += (goal - utickH[j]) * fk;
+      const op = .3 + bell * .35 + on * .6, last = utickL[j];
+      if (Math.abs(utickH[j] - last[0]) < .002 && Math.abs(op - last[1]) < .002) continue;   // settled ticks cost nothing
+      last[0] = utickH[j]; last[1] = op;
       uticks[j].style.transform = `scaleY(${utickH[j]})`;
-      uticks[j].style.opacity = .3 + bell * .35 + on * .6;
+      uticks[j].style.opacity = op;
     }
     uniEl.style.opacity = utitle.style.opacity = $('skipUni').style.opacity = 1 - seg(hubScale, 0, .5);
   }
@@ -1245,15 +1259,15 @@ function render(now) {
   /* ----- act three DOM ----- */
   if (!inUni && mode !== 'hub' && cur) {
     const age = (now - enteredAt) / 1000;
-    const ww = word0.offsetWidth, wh = word0.offsetHeight;
+    const [ww, wh] = sz(word0);
     const wide = W > 760 && !portrait;
     const wx = portrait ? 0 : -a * .08 * W - (wide ? (1 - a) * .11 * W : 0);
-    const wy = portrait ? H * -.1 + R * 1.08 + wh * .5 + 24 : mouseY * -6;   // +24: room for the eyebrow above the word
+    const wy = portrait ? cy - H / 2 : mouseY * -6;   // phones: centred behind the globe, clear of the details below it
     const I = (1 - iw) * 50;
     word0.style.transform = `translate(calc(-50% + ${wx}px), calc(-50% + ${wy}px))`;
     word0.style.clipPath = `inset(-10% ${I}% -10% ${I}%)`;
     word0.style.opacity = (1 - seg(a, .1, .5)) * zoomK;
-    if (portrait) eyebrow.style.transform = `translate(-50%, calc(-100% + ${wy - wh / 2 - 8}px))`;
+    if (portrait) eyebrow.style.transform = `translate(-50%, calc(-100% + ${cy - H / 2 - R - 14}px))`;   // above the globe, where it can't be hidden
     else eyebrow.style.transform = `translate(${wx - ww / 2 + ww * .02}px, calc(-100% + ${wy - wh / 2 - 34}px))`;
     eyebrow.style.opacity = iw * (1 - seg(a, .05, .35));
     about.style.opacity = iw * (1 - seg(a, 0, .3));
@@ -1266,7 +1280,7 @@ function render(now) {
     hint.style.opacity = iw * .8 * (1 - seg(a, 0, .25));
     const pd = regionDir.clone().applyAxisAngle(YA, cur.yaw).applyAxisAngle(XA, cur.pitch);
     pin.style.left = (cx + pd.x * R - 6) + 'px'; pin.style.top = (cy - pd.y * R - 8) + 'px';
-    pin.classList.toggle('flip', cx + pd.x * R + pin.offsetWidth > W - 12);   // label goes left of the dot near the right edge
+    pin.classList.toggle('flip', cx + pd.x * R + sz(pin)[0] > W - 12);   // label goes left of the dot near the right edge
     pin.style.opacity = seg(pd.z, .22, .42) * (mode === 'ex' ? seg(age, .2, .7) : 0) * (1 - seg(a, 0, .3)) * (eraI < 0 ? 1 : 0);
 
     // the country under the pointer (on touch screens: under the centre of the globe)
@@ -1285,7 +1299,7 @@ function render(now) {
 
     const ka = seg(a, .45, 1);
     word1.style.opacity = ka * (1 - seg(b, .02, .16));
-    const w1k = portrait ? Math.min(1, W * .78 / (word1.offsetWidth || 1)) : 1;   // long region names shrink to fit a phone
+    const w1k = portrait ? Math.min(1, W * .78 / (sz(word1)[0] || 1)) : 1;   // long region names shrink to fit a phone
     word1.style.transform = `translate(calc(-50% + ${portrait ? 0 : .02 * W + (1 - out(ka)) * 40}px), ${portrait ? .46 * H : .56 * H}px) scale(${w1k})`;
 
     const so = seg(a, .55, 1) * (1 - seg(b, 0, .14));
@@ -1383,7 +1397,7 @@ function render(now) {
         dctx.globalAlpha = liveK; dctx.fillStyle = '#fff';
         dctx.beginPath(); dctx.arc(x, y, 3.5, 0, 6.2832); dctx.fill();
         dctx.globalAlpha = liveK * .35; dctx.beginPath(); dctx.arc(x, y, 7 + Math.sin(t * 3) * 1.5, 0, 6.2832); dctx.stroke();
-        dctx.globalAlpha = liveK; dctx.font = '600 10px Montserrat, system-ui, sans-serif'; dctx.textBaseline = 'middle';
+        dctx.globalAlpha = liveK; dctx.font = '600 10px Nunito, system-ui, sans-serif'; dctx.textBaseline = 'middle';
         const left = x > cx;                                         // label on the outer side, away from the about panel
         dctx.textAlign = left ? 'right' : 'left'; dctx.fillText(`ISS · ${Math.round(p.alt)} km up`, x + (left ? -13 : 13), y); dctx.textAlign = 'left';
       }
@@ -1411,7 +1425,7 @@ function render(now) {
       }
       drawPlace();                                                    // ticks the local clock once a minute
       if (!portrait) {
-        const left = x > cx, w = placeEl.offsetWidth, h = placeEl.offsetHeight;
+        const left = x > cx, [w, h] = sz(placeEl);
         placeEl.style.transform = `translate(${clamp(left ? x - 22 - w : x + 22, 16, W - w - 16)}px, ${clamp(y - h / 2, 80, H - h - 60)}px)`;
       }
     }

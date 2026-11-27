@@ -30,7 +30,7 @@ Run locally: `python -m http.server 8765` in this folder, then open `http://loca
 
 ## Imagery and credits
 
-Everything the pages need is in the folder, so it can be copied or hosted anywhere. Three.js 0.187 is vendored in `vendor/three/` (MIT); the fonts (Montserrat, Inter; SIL Open Font License) are in `fonts/`.
+Everything the pages need is in the folder, so it can be copied or hosted anywhere. Three.js 0.187 is vendored in `vendor/three/` (MIT); the font (Nunito; SIL Open Font License, `fonts/nunito-OFL.txt`) is in `fonts/`.
 
 - **Planet maps** (`maps/1k_*.jpg`, plus the Moon, Earth's clouds and Saturn's ring strips): James Hastings-Trew's planet maps, fetched from the threex.planets repo. Credit required; check his terms for commercial use. If a file fails to load a procedural stand-in is drawn. To use other maps, replace the files or edit `map` in `bodies.js`.
 - **Earth extras**: `maps/1k_earth_spec.jpg` (ocean mask for the sun glint) and `maps/1k_earth_bump.jpg` (height map for relief) are from the same James Hastings-Trew set. Earth is lit from where the Sun really is at the moment you open it (`liveSun` in `bodies.js`), easing back to studio light for the region and landing steps. Its four extra sites (Amazon, Antarctica, Vatnajökull, Mount Fuji) use Wikimedia Commons photographs (CC BY 3.0 / 4.0, CC BY-SA 2.0 / 2.5), credited on screen.
@@ -38,7 +38,7 @@ Everything the pages need is in the folder, so it can be copied or hosted anywhe
 - **Earth through time** (`maps/paleo/`): eleven reconstructions from 750 million to 20,000 years ago, from C. R. Scotese's PALEOMAP PaleoAtlas for GPlates (CC BY 4.0, Zenodo record 10251792), resized to 1k and credited on screen while shown. The eras and their captions are the `history` list on Earth in `bodies.js`.
 - **Live Earth**: earthquakes from the USGS feed (public domain), the ISS orbit from CelesTrak elements, and weather, local time and sunrise for any tapped spot from Open-Meteo (CC BY 4.0, free for non-commercial use). All credited on screen. Clouds stay over the ground they cover, and the real sunlight refreshes every minute.
 - **Earth's night lights** (`maps/1k_earth_night.jpg`): the city-lights texture from the three.js examples (`earth_lights_2048.png`), resized to 1k.
-- **Site photographs** (`photos/`): Earth's four are Wikimedia Commons photographs (CC BY 4.0 / CC BY-SA 2.0, 2.5, 4.0); Mercury, Venus and Mars sites are NASA mission imagery (MESSENGER, Magellan, Viking, Curiosity, Perseverance; public domain), fetched from Commons. Each shows its credit on the landing step. `photos/mars-*.webp` are generated images used for the Mars cards and landing layers. Add a `photo` and `credit` to any site in `bodies.js` to change a picture.
+- **Site photographs** (`photos/`): Earth's four are Wikimedia Commons photographs (CC BY 4.0 / CC BY-SA 2.0, 2.5, 4.0); Mercury, Venus and Mars sites are NASA mission imagery (MESSENGER, Magellan, Viking, Curiosity, Perseverance; public domain), fetched from Commons. Each shows its credit on the landing step. `photos/mars-cards.webp`, `mars-land.webp` and `mars-fore.webp` are generated images used for the Mars cards and landing layers. Photos are WebP at 1920 px wide (quality 72). Add a `photo` and `credit` to any site in `bodies.js` to change a picture.
 
 ## Known rough edges
 

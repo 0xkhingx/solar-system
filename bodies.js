@@ -19,15 +19,15 @@ export const BODIES = [
     shader: {gamma: 2.1, tint: [1.02, .98, .94], relief: 2.2, hiCol: [.75, .45, .06], rim: [1, .85, .6], atmo: {color: [1, .9, .75], strength: .25, radius: 1.08}},
     restPitch: .16,
     region: {name: 'Caloris Basin', lat: 30.5, lon: -170.2, r: .5,
-        photo: 'photos/mercury-caloris.jpg', credit: 'NASA / JHU APL / Carnegie (MESSENGER) · Public domain'},
+        photo: 'photos/mercury-caloris.webp', credit: 'NASA / JHU APL / Carnegie (MESSENGER) · Public domain'},
     sites: [
       {name: 'Caloris Basin', lat: 30.5, lon: -170.2, note: 'A 1,550 km impact basin ringed by mountains'},
       {name: 'Rachmaninoff', lat: 27.6, lon: 57.6, note: 'A double-ring crater with a smooth, young floor',
-        photo: 'photos/mercury-rachmaninoff.jpg', credit: 'NASA / JHU APL / Carnegie (MESSENGER) · Public domain'},
+        photo: 'photos/mercury-rachmaninoff.webp', credit: 'NASA / JHU APL / Carnegie (MESSENGER) · Public domain'},
       {name: 'Kuiper Crater', lat: -11.4, lon: -31.4, note: 'One of the brightest spots on the planet',
-        photo: 'photos/mercury-kuiper.jpg', credit: 'NASA / JHU APL / Carnegie (MESSENGER) · Public domain'},
+        photo: 'photos/mercury-kuiper.webp', credit: 'NASA / JHU APL / Carnegie (MESSENGER) · Public domain'},
       {name: 'Hokusai', lat: 57.8, lon: 16.8, note: 'Rays of ejecta stretch across the hemisphere',
-        photo: 'photos/mercury-hokusai.jpg', credit: 'NASA / JHU APL / Carnegie (MESSENGER) · Public domain'}
+        photo: 'photos/mercury-hokusai.webp', credit: 'NASA / JHU APL / Carnegie (MESSENGER) · Public domain'}
     ],
     landing: {type: 'surface'},
     facts: [{label: 'Gravity', value: '0.38 g'}, {label: 'Day length', value: '176 Earth days'}, {label: 'Surface', value: '−173 to 427 °C'}]
@@ -43,13 +43,13 @@ export const BODIES = [
     region: {name: 'Ishtar Terra', lat: 70, lon: 27.5, r: .5},
     sites: [
       {name: 'Maxwell Montes', lat: 65.2, lon: 3.3, note: 'The highest mountain on Venus, 11 km up',
-        photo: 'photos/venus-maxwell.jpg', credit: 'NASA / JPL (Magellan radar) · Public domain'},
+        photo: 'photos/venus-maxwell.webp', credit: 'NASA / JPL (Magellan radar) · Public domain'},
       {name: 'Maat Mons', lat: .5, lon: -165.4, note: 'A volcano that may still be erupting',
-        photo: 'photos/venus-maat.jpg', credit: 'NASA / JPL (Magellan radar) · Public domain · 3D perspective, height exaggerated'},
+        photo: 'photos/venus-maat.webp', credit: 'NASA / JPL (Magellan radar) · Public domain · 3D perspective, height exaggerated'},
       {name: 'Alpha Regio', lat: -25.5, lon: 1.3, note: 'Crumpled highland terrain, the first feature ever mapped',
-        photo: 'photos/venus-alpha.jpg', credit: 'NASA / JPL (Magellan radar) · Public domain · 3D perspective'},
+        photo: 'photos/venus-alpha.webp', credit: 'NASA / JPL (Magellan radar) · Public domain · 3D perspective'},
       {name: 'Aphrodite Terra', lat: -5, lon: 105, note: 'A continent-sized highland along the equator',
-        photo: 'photos/venus-aphrodite.jpg', credit: 'NASA / JPL (Magellan radar) · Public domain · Latona Corona and Dali Chasma, 3D perspective'}
+        photo: 'photos/venus-aphrodite.webp', credit: 'NASA / JPL (Magellan radar) · Public domain · Latona Corona and Dali Chasma, 3D perspective'}
     ],
     landing: {type: 'surface'},
     facts: [{label: 'Gravity', value: '0.90 g'}, {label: 'Day length', value: '243 Earth days'}, {label: 'Surface', value: '465 °C'}]
@@ -95,21 +95,21 @@ export const BODIES = [
     // place: shown above the site name on the landing when the site is outside the highlighted region.
     sites: [
       {name: 'Mount Everest', lat: 27.99, lon: 86.93, note: 'The roof of the world, 8,849 m',
-        photo: 'photos/earth-everest.jpg', credit: 'Photo: Vyacheslav Argenberg · CC BY 4.0 · Wikimedia Commons'},
+        photo: 'photos/earth-everest.webp', credit: 'Photo: Vyacheslav Argenberg · CC BY 4.0 · Wikimedia Commons'},
       {name: 'Sahara', place: 'North Africa', lat: 23, lon: 13, note: 'A desert the size of the United States',
-        photo: 'photos/earth-sahara.jpg', credit: 'Photo: Luca Galuzzi · CC BY-SA 2.5 · Wikimedia Commons'},
+        photo: 'photos/earth-sahara.webp', credit: 'Photo: Luca Galuzzi · CC BY-SA 2.5 · Wikimedia Commons'},
       {name: 'Great Barrier Reef', place: 'Australia', lat: -18.3, lon: 147.7, note: 'The largest living structure on the planet',
-        photo: 'photos/earth-reef.jpg', credit: 'Photo: Ank Kumar · CC BY-SA 4.0 · Wikimedia Commons'},
+        photo: 'photos/earth-reef.webp', credit: 'Photo: Ank Kumar · CC BY-SA 4.0 · Wikimedia Commons'},
       {name: 'Grand Canyon', place: 'Arizona', lat: 36.1, lon: -112.1, note: 'Two billion years of rock laid open',
-        photo: 'photos/earth-canyon.jpg', credit: 'Photo: Eric Kilby · CC BY-SA 2.0 · Wikimedia Commons'},
+        photo: 'photos/earth-canyon.webp', credit: 'Photo: Eric Kilby · CC BY-SA 2.0 · Wikimedia Commons'},
       {name: 'Amazon Rainforest', place: 'Brazil', lat: -3.3, lon: -60.6, note: 'The largest rainforest on Earth',
-        photo: 'photos/earth-amazon.jpg', credit: 'Photo: lubasi · CC BY-SA 2.0 · Wikimedia Commons'},
+        photo: 'photos/earth-amazon.webp', credit: 'Photo: lubasi · CC BY-SA 2.0 · Wikimedia Commons'},
       {name: 'Antarctica', place: 'Victoria Land', lat: -72.2, lon: 169.8, note: 'Mount Herschel above the frozen Ross Sea coast',
-        photo: 'photos/earth-antarctica.jpg', credit: 'Photo: Andrew Mandemaker · CC BY-SA 2.5 · Wikimedia Commons'},
+        photo: 'photos/earth-antarctica.webp', credit: 'Photo: Andrew Mandemaker · CC BY-SA 2.5 · Wikimedia Commons'},
       {name: 'Vatnajökull', place: 'Iceland', lat: 64.02, lon: -16.37, note: "Iceland’s largest ice cap, calving into a lagoon",
-        photo: 'photos/earth-vatnajokull.jpg', credit: 'Photo: Jakub Hałun · CC BY 4.0 · Wikimedia Commons'},
+        photo: 'photos/earth-vatnajokull.webp', credit: 'Photo: Jakub Hałun · CC BY 4.0 · Wikimedia Commons'},
       {name: 'Mount Fuji', place: 'Japan', lat: 35.36, lon: 138.73, note: "Japan’s highest peak, 3,776 m",
-        photo: 'photos/earth-fuji.jpg', credit: 'Photo: Σ64 · CC BY 3.0 · Wikimedia Commons'}
+        photo: 'photos/earth-fuji.webp', credit: 'Photo: Σ64 · CC BY 3.0 · Wikimedia Commons'}
     ],
     landing: {type: 'surface'},
     facts: [{label: 'Gravity', value: '1.00 g'}, {label: 'Day length', value: '24 hours'}, {label: 'Surface', value: '15 °C average'}]
@@ -125,13 +125,13 @@ export const BODIES = [
     region: {name: 'Tharsis', lat: 2, lon: -112, r: .62},
     sites: [
       {name: 'Olympus Mons', lat: 18.65, lon: -133.8, note: 'The tallest volcano in the solar system',
-        photo: 'photos/mars-olympus.jpg', credit: 'NASA / JPL / USGS (Viking) · Public domain · Foreground rocks: illustration'},
+        photo: 'photos/mars-olympus.webp', credit: 'NASA / JPL / USGS (Viking) · Public domain · Foreground rocks: illustration'},
       {name: 'Valles Marineris', lat: -13.9, lon: -59.2, note: 'A canyon as long as the United States is wide',
-        photo: 'photos/mars-valles.jpg', credit: 'NASA / JPL / USGS (Viking) · Public domain · Foreground rocks: illustration'},
+        photo: 'photos/mars-valles.webp', credit: 'NASA / JPL / USGS (Viking) · Public domain · Foreground rocks: illustration'},
       {name: 'Gale Crater', lat: -5.4, lon: 137.8, note: 'Where Curiosity found an ancient lakebed',
-        photo: 'photos/mars-gale.jpg', credit: 'NASA / JPL-Caltech (Curiosity) · Public domain · Foreground rocks: illustration'},
+        photo: 'photos/mars-gale.webp', credit: 'NASA / JPL-Caltech (Curiosity) · Public domain · Foreground rocks: illustration'},
       {name: 'Jezero Delta', lat: 18.4, lon: 77.6, note: 'A river delta, now explored by Perseverance',
-        photo: 'photos/mars-jezero.jpg', credit: 'NASA / JPL-Caltech (Perseverance) · Public domain · Foreground rocks: illustration'}
+        photo: 'photos/mars-jezero.webp', credit: 'NASA / JPL-Caltech (Perseverance) · Public domain · Foreground rocks: illustration'}
     ],
     cards: {sheet: 'photos/mars-cards.webp', w: 2336, h: 1744,
       boxes: [[0, 0, 1150, 810], [1186, 0, 1150, 810], [0, 900, 1150, 810], [1186, 900, 1150, 810]]},

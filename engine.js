@@ -158,7 +158,8 @@ export function canvasTexture(renderer, canvas, repeatX = true) {
 
 const loadImage = src => new Promise((res, rej) => {
   const img = new Image(); img.crossOrigin = 'anonymous';
-  img.onload = () => res(img); img.onerror = () => rej(new Error('missing ' + src)); img.src = src;
+  // decode() finishes the JPEG decode off the main thread, so drawing it next doesn't stall a frame
+  img.onload = () => img.decode().then(() => res(img), () => res(img)); img.onerror = () => rej(new Error('missing ' + src)); img.src = src;
 });
 
 // Draw the map into a canvas, optionally blending the left edge over the right (for generated, non-seamless maps),
